@@ -133,7 +133,7 @@ jobs:
             --test
       - uses: actions/upload-artifact@v7
         with:
-          path: .whl
+          path: opencamlib-2022.12.18-cp313-cp313-*.whl
         env:
           CMAKE_GENERATOR: ${{ matrix.cmake_generator }}
 
