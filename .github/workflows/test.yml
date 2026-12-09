@@ -133,4 +133,26 @@ jobs:
             --test
         env:
           CMAKE_GENERATOR: ${{ matrix.cmake_generator }}
+  
+  pythonwheel:
+    name: ${{ matrix.os_short }} pythonwheel
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ["windows-2022", "macos-15", "ubuntu-22.04"]
+        include:
+          - os: "windows-2022"
+            os_short: "windows"
+          - os: "macos-15"
+            os_short: "macos"
+            cmake_generator: "Unix Makefiles"
+          - os: "ubuntu-22.04"
+            os_short: "linux"
+            cmake_generator: "Unix Makefiles"
+    steps:
+      - uses: actions/upload-artifact@v7
+        with:
+          path: .whl
 
