@@ -131,7 +131,7 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          path:  /tmp/*/wheels/63/66/cd/*/*
+          path:  /tmp/pip-ephem-wheel-cache-*/wheels/63/66/cd/*/*
         env:
           CMAKE_GENERATOR: ${{ matrix.cmake_generator }}
 
