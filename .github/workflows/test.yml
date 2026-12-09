@@ -112,6 +112,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: *.whl
       - name: Install
         shell: bash
         run: |
@@ -130,6 +133,4 @@ jobs:
             --test
         env:
           CMAKE_GENERATOR: ${{ matrix.cmake_generator }}
-      - uses: actions/upload-artifact@v7
-        with:
-          path: *.whl
+
