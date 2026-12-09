@@ -131,7 +131,7 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ github.workspace }}/artifact/**/*.whl
+          path: ${{ github.workspace }}/artifact/*
         env:
           CMAKE_GENERATOR: ${{ matrix.cmake_generator }}
 
